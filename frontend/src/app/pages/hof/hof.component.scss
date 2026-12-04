@@ -1,3 +1,14 @@
+.semester-title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 44px 0 0;
+
+  &:first-of-type {
+    margin-top: 8px;
+  }
+}
+
 .project {
   border-top: 1px solid var(--line);
   padding: 22px 0 28px;

@@ -4,16 +4,19 @@
     This is where we immortalize the best student projects from past semesters. Create awesome projects in this
     course, and this could be you this semester.
   </p>
-  @for (hof of hofs; track hof.group) {
-    <article class="project">
-      <div class="head">
-        <h2>{{ hof.group }}</h2>
-        <a [href]="hof.github" target="_blank" rel="noopener noreferrer">GitHub</a>
-        @if (hof.live) {
-          <a [href]="hof.live" target="_blank" rel="noopener noreferrer">Live site</a>
-        }
-      </div>
-      <p>{{ hof.description }}</p>
-    </article>
+  @for (group of hofGroups; track group.semester) {
+    <h2 class="semester-title">{{ group.semester }}</h2>
+    @for (hof of group.projects; track hof.group) {
+      <article class="project">
+        <div class="head">
+          <h2>{{ hof.group }}</h2>
+          <a [href]="hof.github" target="_blank" rel="noopener noreferrer">GitHub</a>
+          @if (hof.live) {
+            <a [href]="hof.live" target="_blank" rel="noopener noreferrer">Live site</a>
+          }
+        </div>
+        <p>{{ hof.description }}</p>
+      </article>
+    }
   }
 </div>
